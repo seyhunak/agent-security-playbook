@@ -1,0 +1,15 @@
+{
+  "name": "agent-security-playbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build scripts for the agent security playbook (PDF) and slide deck (PPTX)",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test src/example/gate.test.mjs",
+    "deck": "node src/deck/build.js",
+    "pdf": "python3 src/playbook/build.py && node src/playbook/render.js",
+    "build": "npm run pdf && npm run deck"
+  },
+  "dependencies": { "jszip": "^3.10.1", "playwright": "^1.58.2", "pptxgenjs": "^4.0.1" }
+}
